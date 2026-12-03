@@ -1,37 +1,47 @@
 pipeline {
     agent any
+
     environment {
-        DOCKER_IMAGE = "angela005/securescan"
-        DOCKER_TAG   = "latest"
+        IMAGE = 'angela005/securescan'
     }
+
     stages {
-        stage('Checkout') {
-            steps {
-                echo 'Code checked out from GitHub'
-            }
-        }
+        // Jenkins pulls the code from GitHub automatically before stage 1
+
         stage('Build Docker Image') {
             steps {
-                echo 'Building Docker image...'
-                bat 'docker build -t %DOCKER_IMAGE%:%DOCKER_TAG% .'
+                bat 'docker build -t %IMAGE%:latest -t %IMAGE%:%BUILD_NUMBER% .'
             }
         }
+
+        // DevSecOps: scan the image for known vulnerabilities (report only)
+        stage('Security Scan (Trivy)') {
+            steps {
+                catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+                    bat 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest image --severity HIGH,CRITICAL --exit-code 0 %IMAGE%:latest'
+                }
+            }
+        }
+
         stage('Push to Docker Hub') {
             steps {
-                echo 'Pushing to Docker Hub...'
-                bat 'docker push %DOCKER_IMAGE%:%DOCKER_TAG%'
+                bat 'docker push %IMAGE%:latest'
+                bat 'docker push %IMAGE%:%BUILD_NUMBER%'
             }
         }
+
         stage('Deploy to Kubernetes') {
             steps {
-                echo 'Deploying to Kubernetes...'
-                bat 'kubectl apply -f k8s/deployment.yaml'
-                bat 'kubectl apply -f k8s/service.yaml'
+                bat 'kubectl apply -f k8s/'
+                // The image tag is always "latest", so force Kubernetes to pull the new one
+                bat 'kubectl rollout restart deployment/securescan'
+                bat 'kubectl rollout status deployment/securescan'
             }
         }
     }
+
     post {
-        success { echo 'SUCCESS - SecureScan deployed!' }
-        failure { echo 'FAILED - Check logs above' }
+        success { echo 'SUCCESS - SecureScan deployed' }
+        failure { echo 'FAILED - check the logs above' }
     }
 }

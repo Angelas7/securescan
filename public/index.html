@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureScan</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1>Secure<span>Scan</span></h1>
+    <p class="sub">Enter a website to check its HTTPS, certificate, security headers and open ports. Every score is explained.</p>
+
+    <form id="form">
+      <input id="url" placeholder="example.com" required>
+      <button>Scan</button>
+    </form>
+    <p class="note">Only scan sites you own or have permission to test.</p>
+
+    <div id="result"></div>
+
+    <h2>Recent scans</h2>
+    <ul id="history"></ul>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

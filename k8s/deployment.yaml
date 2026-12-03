@@ -2,10 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: securescan
-  labels:
-    app: securescan
 spec:
-  replicas: 2
+  replicas: 2                      # always keep 2 copies running
   selector:
     matchLabels:
       app: securescan
@@ -17,12 +15,25 @@ spec:
       containers:
       - name: securescan
         image: angela005/securescan:latest
+        imagePullPolicy: Always    # always pull the newest image
         ports:
-        - containerPort: 80
+        - containerPort: 3000
+        readinessProbe:            # only send traffic when the app is ready
+          httpGet:
+            path: /health
+            port: 3000
+        livenessProbe:             # restart the container if the app stops answering
+          httpGet:
+            path: /health
+            port: 3000
+        securityContext:           # security hardening
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
         resources:
           requests:
-            memory: "64Mi"
-            cpu: "250m"
+            cpu: 100m
+            memory: 64Mi
           limits:
-            memory: "128Mi"
-            cpu: "500m"
+            cpu: 300m
+            memory: 128Mi

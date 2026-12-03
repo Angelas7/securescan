@@ -1,7 +1,15 @@
-FROM nginx:alpine
+# Small official Node image
+FROM node:20-alpine
 
-COPY index.html /usr/share/nginx/html/index.html
+WORKDIR /app
 
-EXPOSE 80
+# Copy only what the app needs (no npm install: the app has no dependencies)
+COPY package.json server.js ./
+COPY lib ./lib
+COPY public ./public
 
-CMD ["nginx", "-g", "daemon off;"]
+# Do not run as root inside the container (security best practice)
+USER node
+
+EXPOSE 3000
+CMD ["node", "server.js"]

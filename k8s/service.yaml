@@ -3,10 +3,9 @@ kind: Service
 metadata:
   name: securescan-service
 spec:
+  type: LoadBalancer
   selector:
     app: securescan
   ports:
-  - protocol: TCP
-    port: 80
-    targetPort: 80
-  type: LoadBalancer
+  - port: 80            # port users connect to
+    targetPort: 3000    # port the container listens on

@@ -11,20 +11,29 @@ provider "aws" {
   region = var.aws_region
 }
 
-resource "aws_elastic_beanstalk_application" "securescan" {
-  name        = var.app_name
-  description = "SecureScan Web Security Scanner"
+# Find the newest "Docker on Amazon Linux 2023" platform automatically,
+# so we never hard-code a version number that AWS later removes.
+data "aws_elastic_beanstalk_solution_stack" "docker" {
+  most_recent = true
+  name_regex  = "^64bit Amazon Linux 2023 (.*) running Docker$"
 }
 
+# The application
+resource "aws_elastic_beanstalk_application" "securescan" {
+  name        = var.app_name
+  description = "SecureScan web security scanner"
+}
+
+# The environment: AWS creates and manages the EC2 server for us
 resource "aws_elastic_beanstalk_environment" "securescan_env" {
   name                = "${var.app_name}-env"
   application         = aws_elastic_beanstalk_application.securescan.name
-solution_stack_name = "64bit Amazon Linux 2023 v4.12.1 running Docker"
+  solution_stack_name = data.aws_elastic_beanstalk_solution_stack.docker.name
 
   setting {
     namespace = "aws:autoscaling:launchconfiguration"
     name      = "IamInstanceProfile"
-    value     = "aws-elasticbeanstalk-ec2-role"
+    value     = "aws-elasticbeanstalk-ec2-role" # created earlier with the AWS CLI
   }
 
   setting {
@@ -37,52 +46,5 @@ solution_stack_name = "64bit Amazon Linux 2023 v4.12.1 running Docker"
     namespace = "aws:ec2:instances"
     name      = "InstanceTypes"
     value     = "t3.micro"
-  }
-}
-
-resource "aws_instance" "jenkins" {
-  ami           = "ami-0c7217cdde317cfec"
-  instance_type = "t3.micro"
-
-  vpc_security_group_ids = [aws_security_group.jenkins_sg.id]
-
-  tags = {
-    Name = "securescan-jenkins"
-  }
-
-  user_data = <<-EOF
-    #!/bin/bash
-    yum update -y
-    wget -O /etc/yum.repos.d/jenkins.repo https://pkg.jenkins.io/redhat-stable/jenkins.repo
-    rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
-    yum install java-17-amazon-corretto jenkins -y
-    systemctl start jenkins
-    systemctl enable jenkins
-  EOF
-}
-
-resource "aws_security_group" "jenkins_sg" {
-  name        = "jenkins-sg"
-  description = "Allow Jenkins and SSH"
-
-  ingress {
-    from_port   = 8080
-    to_port     = 8080
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
   }
 }

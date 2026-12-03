@@ -1,0 +1,13 @@
+{
+  "name": "securescan",
+  "version": "2.0.0",
+  "description": "A tiny web security scanner, deployed with a DevSecOps pipeline",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/unit.test.js test/integration.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

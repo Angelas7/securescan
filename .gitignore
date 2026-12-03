@@ -1,10 +1,8 @@
+node_modules/
 .terraform/
 *.tfstate
 *.tfstate.backup
 *.tfvars
 .env
-node_modules/
-.DS_Store
-Thumbs.db
 *.zip
 .gemini/

@@ -1,0 +1,41 @@
+body { font-family: Arial, sans-serif; background: #0f1417; color: #e8eef2; margin: 0; line-height: 1.45; }
+main { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+h1 span { color: #00e5a0; }
+h2 { margin-top: 36px; font-size: 18px; border-bottom: 1px solid #2a3640; padding-bottom: 6px; }
+.sub, .note, .muted { color: #8aa0b0; }
+.note { font-size: 13px; }
+
+form { display: flex; gap: 10px; }
+input { flex: 1; padding: 12px; border-radius: 6px; border: 1px solid #2a3640; background: #161c1f; color: #e8eef2; font-size: 16px; }
+button { padding: 12px 24px; border: 0; border-radius: 6px; background: #00e5a0; font-weight: bold; cursor: pointer; }
+
+/* score header */
+.score { display: flex; align-items: center; gap: 20px; margin: 24px 0 8px; }
+.score .number { font-size: 44px; font-weight: bold; white-space: nowrap; }
+.score .level { font-size: 20px; font-weight: bold; }
+.Low { color: #00e5a0; } .Moderate { color: #ffb84d; } .High { color: #ff7a4d; } .Critical { color: #ff4d4d; }
+
+/* status colours */
+.PASS { color: #00e5a0; } .WARN { color: #ffb84d; } .FAIL { color: #ff4d4d; } .UNKNOWN { color: #8aa0b0; }
+.check { background: #161c1f; border-left: 4px solid #8aa0b0; padding: 10px 14px; margin: 10px 0; border-radius: 4px; }
+.check.PASS { border-color: #00e5a0; } .check.WARN { border-color: #ffb84d; }
+.check.FAIL { border-color: #ff4d4d; } .check.UNKNOWN { border-color: #8aa0b0; }
+.check .head { display: flex; justify-content: space-between; gap: 10px; }
+.check .row { margin-top: 6px; font-size: 14px; }
+.check .row b { color: #8aa0b0; font-weight: normal; }
+.check ul { margin: 6px 0 0; padding-left: 20px; font-size: 13px; color: #8aa0b0; }
+.badge { font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 10px; border: 1px solid; white-space: nowrap; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #222d35; vertical-align: top; }
+th { color: #8aa0b0; font-weight: normal; }
+td.num { text-align: right; white-space: nowrap; }
+.total td { font-weight: bold; border-top: 2px solid #2a3640; }
+
+/* fixes */
+.fix { background: #161c1f; padding: 10px 14px; margin: 10px 0; border-radius: 4px; }
+pre { background: #0b0f11; padding: 8px 10px; border-radius: 4px; overflow-x: auto; font-size: 13px; margin: 6px 0 0; white-space: pre-wrap; word-break: break-word; }
+li { margin: 4px 0; }
+#history li { color: #8aa0b0; }
+.limits li { font-size: 13px; color: #8aa0b0; }

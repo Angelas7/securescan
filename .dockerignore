@@ -1,0 +1,9 @@
+.git
+k8s
+terraform
+Jenkinsfile
+*.zip
+*.bat
+node_modules
+test
+*.md

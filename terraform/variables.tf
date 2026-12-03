@@ -5,7 +5,3 @@ variable "aws_region" {
 variable "app_name" {
   default = "securescan"
 }
-
-variable "docker_image" {
-  default = "angela005/securescan:latest"
-}
